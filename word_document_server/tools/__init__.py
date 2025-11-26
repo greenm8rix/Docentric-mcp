@@ -40,3 +40,10 @@ from word_document_server.tools.footnote_tools import (
 from word_document_server.tools.comment_tools import (
     get_all_comments, get_comments_by_author, get_comments_for_paragraph
 )
+
+# Docentric tools - For working with Docentric Designer templates
+from word_document_server.tools.docentric_tools import (
+    list_content_controls, list_docentric_elements, get_docentric_element_properties,
+    get_docentric_bindings, update_docentric_field, fill_docentric_template,
+    validate_docentric_template, get_bound_controls, extract_template_schema
+)

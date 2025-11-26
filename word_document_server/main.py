@@ -21,7 +21,8 @@ from word_document_server.tools import (
     protection_tools,
     footnote_tools,
     extended_document_tools,
-    comment_tools
+    comment_tools,
+    docentric_tools
 )
 from word_document_server.tools.content_tools import replace_paragraph_block_below_header_tool
 from word_document_server.tools.content_tools import replace_block_between_manual_anchors_tool
@@ -450,12 +451,66 @@ def register_tools():
 
     @mcp.tool()
     def set_table_cell_padding(filename: str, table_index: int, row_index: int, col_index: int,
-                               top: float = None, bottom: float = None, left: float = None, 
+                               top: float = None, bottom: float = None, left: float = None,
                                right: float = None, unit: str = "points"):
         """Set padding/margins for a specific table cell."""
         return format_tools.set_table_cell_padding(filename, table_index, row_index, col_index,
                                                    top, bottom, left, right, unit)
 
+    # Docentric Template Tools - For working with Docentric Designer templates
+    @mcp.tool()
+    def list_content_controls(filename: str):
+        """List all content controls (SDT elements) in a Word document.
+        Content controls are structured document tags that can hold dynamic content."""
+        return docentric_tools.list_content_controls(filename)
+
+    @mcp.tool()
+    def list_docentric_elements(filename: str):
+        """List all Docentric tagging elements in a Word document template.
+        Identifies Field, List, Group, If, Image, Var, Context, and SubDocument elements."""
+        return docentric_tools.list_docentric_elements(filename)
+
+    @mcp.tool()
+    def get_docentric_element_properties(filename: str, tag: str = None, alias: str = None):
+        """Get detailed properties of a specific Docentric element by tag or alias."""
+        return docentric_tools.get_docentric_element_properties(filename, tag, alias)
+
+    @mcp.tool()
+    def get_docentric_bindings(filename: str):
+        """Extract all data binding XPath expressions from a Docentric template.
+        Shows which fields are bound to data sources."""
+        return docentric_tools.get_docentric_bindings(filename)
+
+    @mcp.tool()
+    def update_docentric_field(filename: str, tag: str, value: str):
+        """Update the value of a Docentric Field element by its tag.
+        Use this to programmatically fill in specific fields."""
+        return docentric_tools.update_docentric_field(filename, tag, value)
+
+    @mcp.tool()
+    def fill_docentric_template(filename: str, data: dict):
+        """Fill multiple fields in a Docentric template with data.
+        The data dictionary should map field tags to their values.
+        Example: {"CustomerName": "John Doe", "InvoiceDate": "2024-01-15"}"""
+        return docentric_tools.fill_docentric_template(filename, data)
+
+    @mcp.tool()
+    def validate_docentric_template(filename: str):
+        """Validate the structure of a Docentric template.
+        Checks for content controls, bindings, and potential issues."""
+        return docentric_tools.validate_docentric_template(filename)
+
+    @mcp.tool()
+    def get_bound_controls(filename: str):
+        """Get all content controls that have data bindings.
+        These are controls bound to external data sources."""
+        return docentric_tools.get_bound_controls(filename)
+
+    @mcp.tool()
+    def extract_template_schema(filename: str):
+        """Extract a schema-like representation of all fillable fields in a Docentric template.
+        Returns a JSON structure showing all fields that can be filled with data."""
+        return docentric_tools.extract_template_schema(filename)
 
 
 def run_server():
